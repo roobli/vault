@@ -81,7 +81,8 @@ export function maskCode(text: string): string {
 }
 
 // The target may not contain brackets; the label may.
-const WIKI_RE = /\[\[([^[\]\n|]+?)(\|[^\n]*?)?\]\]/g;
+// The label's pipe may be escaped, `[[target\|label]]`, which is how a table cell holds one.
+const WIKI_RE = /\[\[([^[\]\n|]+?)(\\?\|[^\n]*?)?\]\]/g;
 /*
  * A label may hold one image, the badge-and-thumbnail pattern
  * `[![alt](pic.png)](note.md)`: without that, the image's own `](` ended the
@@ -109,7 +110,7 @@ export function extractLinks(text: string): RawLink[] {
     const index = match.index!;
     // Masking keeps offsets, so the label is read back from the original: inline code in a label is text.
     const labelAt = index + 2 + targetPart.length;
-    const label = match[2] === undefined ? null : text.slice(labelAt + 1, labelAt + match[2].length);
+    const label = match[2] === undefined ? null : text.slice(labelAt + (match[2].startsWith('\\') ? 2 : 1), labelAt + match[2].length);
     const hash = targetPart.indexOf('#');
     const target = (hash === -1 ? targetPart : targetPart.slice(0, hash)).trim();
     const anchor = hash === -1 ? '' : targetPart.slice(hash);

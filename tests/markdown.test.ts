@@ -2,6 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { dateFromName, extractLinks, parseNote } from '../src/markdown.js';
 
 describe('reading a note', () => {
+  it('reads a label behind an escaped pipe, as a table cell writes it', () => {
+    const text = '| a | [[Work/plan\\|the plan]] |\n| b | [[Beacon|beacon]] |';
+    expect(extractLinks(text).map((link) => [link.target, link.label])).toEqual([
+      ['Work/plan', 'the plan'],
+      ['Beacon', 'beacon'],
+    ]);
+  });
+
   it('finds wiki links, Markdown links and images outside code, as the vault tool does', () => {
     const text = [
       'See [[Beacon]] and [[Work/plan#Goals|the plan]], ![pic](img/a.png) and [doc](../x.md#top).',
