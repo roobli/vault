@@ -110,3 +110,11 @@ AGPL-3.0-only, as Noto is. See [LICENSE](LICENSE). A program that only talks
 to `noto-vault mcp` or runs the CLI is a separate program. A program that
 includes the package and is distributed, or a modified version offered to
 people over a network, offers its source under the same license.
+
+## Releasing
+
+Bump `version` in `package.json` and move the changelog's Unreleased entries
+under the new version, in a commit of its own (`chore(release): X.Y.Z`).
+Tag that commit `vX.Y.Z` and push the tag: the release workflow publishes the
+GitHub release with that version's changelog section as its notes, and fails
+if the section is missing.
