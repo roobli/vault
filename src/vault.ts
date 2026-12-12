@@ -264,7 +264,7 @@ export class Vault {
 
   /** The note a reference means: a path, an id, an alias, a unique name, or a title. Null when none or not visible. */
   find(ref: string): NoteRow | null {
-    const clean = normalise(ref.trim().replace(/^\[\[|\]\]$/g, '').split('|')[0]!.split('#')[0]!);
+    const clean = normalise(ref.trim().replace(/^\[\[|\]\]$/g, '').split(/\\?\|/)[0]!.split('#')[0]!);
     const tries: (() => RawNoteRow | undefined)[] = [
       () => this.noteRow(clean),
       () => this.noteRow(`${clean}.md`),
